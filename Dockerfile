@@ -1,4 +1,7 @@
-FROM ubuntu:latest
-LABEL authors="choi hea gwang"
+FROM eclipse-temurin:21-jre
 
-ENTRYPOINT ["top", "-b"]
+WORKDIR /app
+
+COPY build/libs/app.jar app.jar
+
+ENTRYPOINT ["java", "-jar", "app.jar"]
