@@ -1,0 +1,10 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: deploy-template:v1
+    container_name: deploy-template
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: unless-stopped
